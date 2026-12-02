@@ -3,10 +3,10 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    id("org.springframework.boot") version "4.2.0"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.spring") version "2.4.21"
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.ktlint)
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.spring)
 }
 
 group = "no.nav.syfo"
@@ -30,28 +30,18 @@ repositories {
     }
 }
 
-val tokenSupportVersion = "6.0.12"
-val logstashLogbackEncoderVersion = "9.0"
-val inntektsmeldingKontraktVersion = "2023.09.21-02-30-3f310"
-val sykepengesoknadKafkaVersion = "2023.09.27-13.04-8327d8dd"
-val mockkVersion = "1.14.12"
-val kotestVersion = "6.2.7"
-val kotestExtensionsVersion = "2.0.0"
-val hikariVersion = "7.1.0"
-val tomcatVersion = "11.0.29"
-
 dependencies {
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
 
     constraints {
         lockConstraintToVersion(dependencyVersion = springBootVersion(), lockToVersion = "4.2.0") {
-            implementation("org.apache.tomcat.embed:tomcat-embed-core:$tomcatVersion") {
+            implementation(libs.tomcat.embed.core) {
                 because("CVE in lower versions")
             }
-            implementation("org.apache.tomcat.embed:tomcat-embed-el:$tomcatVersion") {
+            implementation(libs.tomcat.embed.el) {
                 because("CVE in lower versions")
             }
-            implementation("org.apache.tomcat.embed:tomcat-embed-websocket:$tomcatVersion") {
+            implementation(libs.tomcat.embed.websocket) {
                 because("CVE in lower versions")
             }
         }
@@ -65,32 +55,32 @@ dependencies {
     implementation("org.springframework.kafka:spring-kafka-test")
     implementation("org.springframework.boot:spring-boot-starter-data-jdbc")
     implementation("org.springframework.boot:spring-boot-starter-flyway")
-    implementation("no.nav.security:token-client-spring:$tokenSupportVersion")
-    implementation("no.nav.security:token-validation-spring:$tokenSupportVersion")
+    implementation(libs.token.client.spring)
+    implementation(libs.token.validation.spring)
     implementation("org.slf4j:slf4j-api")
     implementation("org.springframework.boot:spring-boot-starter-logging")
-    implementation("net.logstash.logback:logstash-logback-encoder:$logstashLogbackEncoderVersion")
+    implementation(libs.logstash.logback.encoder)
     implementation("tools.jackson.core:jackson-databind")
     implementation("tools.jackson.module:jackson-module-kotlin")
     implementation("org.postgresql:postgresql")
     implementation("org.flywaydb:flyway-core")
     implementation("org.flywaydb:flyway-database-postgresql")
     implementation("org.hibernate.validator:hibernate-validator")
-    implementation("com.zaxxer:HikariCP:$hikariVersion")
+    implementation(libs.hikari)
 
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("io.micrometer:micrometer-registry-prometheus")
 
-    testImplementation("no.nav.security:token-validation-spring-test:$tokenSupportVersion")
-    testImplementation("io.mockk:mockk:$mockkVersion")
-    testImplementation("io.kotest:kotest-runner-junit5-jvm:$kotestVersion")
-    testImplementation("io.kotest:kotest-assertions-core:$kotestVersion")
-    testImplementation("io.kotest:kotest-property:$kotestVersion")
-    testImplementation("io.kotest.extensions:kotest-assertions-ktor:$kotestExtensionsVersion")
+    testImplementation(libs.token.validation.spring.test)
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotest.runner.junit5.jvm)
+    testImplementation(libs.kotest.assertions.core)
+    testImplementation(libs.kotest.property)
+    testImplementation(libs.kotest.assertions.ktor)
     testImplementation("org.springframework.boot:spring-boot-starter-test") {
         exclude(module = "junit")
     }
-    testImplementation("com.h2database:h2:2.5.252")
+    testImplementation(libs.h2)
 }
 
 tasks {
