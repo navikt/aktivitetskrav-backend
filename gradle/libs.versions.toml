@@ -6,7 +6,9 @@ kotest-extensions = "2.0.0"
 kotlin = "2.4.21"
 ktlint = "14.2.0"
 logstash-logback-encoder = "9.0"
+lz4-java = "1.15.0"
 mockk = "1.14.12"
+snappy-java = "1.1.10.12"
 spring-boot = "4.2.0"
 token-support = "6.0.12"
 tomcat = "11.0.29"
@@ -19,7 +21,9 @@ kotest-assertions-ktor = { module = "io.kotest.extensions:kotest-assertions-ktor
 kotest-property = { module = "io.kotest:kotest-property", version.ref = "kotest" }
 kotest-runner-junit5-jvm = { module = "io.kotest:kotest-runner-junit5-jvm", version.ref = "kotest" }
 logstash-logback-encoder = { module = "net.logstash.logback:logstash-logback-encoder", version.ref = "logstash-logback-encoder" }
+lz4-java = { module = "at.yawk.lz4:lz4-java", version.ref = "lz4-java" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+snappy-java = { module = "org.xerial.snappy:snappy-java", version.ref = "snappy-java" }
 token-client-spring = { module = "no.nav.security:token-client-spring", version.ref = "token-support" }
 token-validation-spring = { module = "no.nav.security:token-validation-spring", version.ref = "token-support" }
 token-validation-spring-test = { module = "no.nav.security:token-validation-spring-test", version.ref = "token-support" }
