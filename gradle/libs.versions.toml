@@ -10,7 +10,7 @@ lz4-java = "1.15.0"
 mockk = "1.14.12"
 snappy-java = "1.1.10.12"
 spring-boot = "4.2.0"
-token-support = "6.0.12"
+token-support = "7.1.1"
 tomcat = "11.0.29"
 
 [libraries]
