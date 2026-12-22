@@ -1,7 +1,7 @@
 [versions]
 h2 = "2.5.252"
 hikari = "7.1.0"
-kotest = "6.2.7"
+kotest = "6.3.0"
 kotest-extensions = "2.0.0"
 kotlin = "2.4.21"
 ktlint = "15.0.1"
