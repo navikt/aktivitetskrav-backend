@@ -1,5 +1,5 @@
 [versions]
-h2 = "2.5.252"
+h2 = "2.6.260"
 hikari = "7.1.0"
 kotest = "6.3.0"
 kotest-extensions = "2.0.0"
